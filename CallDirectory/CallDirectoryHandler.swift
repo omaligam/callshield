@@ -10,10 +10,11 @@ final class CallDirectoryHandler: CXCallDirectoryProvider {
 
         let numbers = Array(Set(NumberStore.load())).sorted()
 
-        // removeAllBlockingEntries solo es válido en cargas incrementales.
-        // En cargas completas iOS ya limpia la lista: solo se añaden las entradas.
+        // Los métodos removeAll solo son válidos en cargas incrementales.
+        // En cargas completas iOS ya limpia las listas: solo se añaden las entradas.
         if context.isIncremental {
             context.removeAllBlockingEntries()
+            context.removeAllIdentificationEntries()
         }
         for number in numbers {
             context.addBlockingEntry(withNextSequentialPhoneNumber: number)
